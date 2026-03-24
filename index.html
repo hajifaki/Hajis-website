@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gigomba Inventory Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">Gigomba Inventory</div>
+      <nav>
+        <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+        <button class="nav-btn" data-section="products">Products</button>
+        <button class="nav-btn" data-section="suppliers">Suppliers</button>
+      </nav>
+      <div class="theme-hint">Mobile-ready responsive UI</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <h1 id="page-title">Dashboard</h1>
+        <button id="btn-new-product" class="btn btn-primary">Add Product</button>
+      </header>
+
+      <section id="dashboard" class="section active">
+        <div class="cards-grid">
+          <article class="metric-card">
+            <h3>Total Products</h3>
+            <p id="metric-total-products">0</p>
+          </article>
+          <article class="metric-card">
+            <h3>In Stock</h3>
+            <p id="metric-in-stock">0</p>
+          </article>
+          <article class="metric-card">
+            <h3>Low Stock Items</h3>
+            <p id="metric-low-stock">0</p>
+          </article>
+          <article class="metric-card">
+            <h3>Suppliers</h3>
+            <p id="metric-suppliers">0</p>
+          </article>
+        </div>
+
+        <div class="analytics-row">
+          <div class="chart-card">
+            <h3>Stock History (30 days)</h3>
+            <canvas id="stockHistoryChart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Category Distribution</h3>
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="low-stock-alerts" id="low-stock-alerts"></div>
+      </section>
+
+      <section id="products" class="section">
+        <div class="section-top">
+          <h2>Product Catalog</h2>
+          <input type="text" id="search-input" placeholder="Search products, category, supplier..." />
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+      </section>
+
+      <section id="suppliers" class="section">
+        <div class="section-top">
+          <h2>Suppliers</h2>
+          <button id="btn-add-supplier" class="btn btn-secondary">Add Supplier</button>
+        </div>
+        <div id="supplier-grid" class="supplier-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="product-modal" aria-hidden="true">
+    <div class="modal-content">
+      <h2 id="product-modal-title">Add Product</h2>
+      <form id="product-form">
+        <div class="form-row"><label>Name</label><input id="product-name" required /></div>
+        <div class="form-row"><label>SKU</label><input id="product-sku" required /></div>
+        <div class="form-row"><label>Category</label><input id="product-category" required /></div>
+        <div class="form-row"><label>Supplier</label><input id="product-supplier" required /></div>
+        <div class="form-row"><label>Stock</label><input id="product-stock" type="number" min="0" value="0" required /></div>
+        <div class="form-row"><label>Reorder Level</label><input id="product-reorder" type="number" min="0" value="5" required /></div>
+        <div class="form-row"><label>Unit Price</label><input id="product-price" type="number" min="0" step="0.01" value="0.00" required /></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-product">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-product">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="supplier-modal" aria-hidden="true">
+    <div class="modal-content">
+      <h2>Add Supplier</h2>
+      <form id="supplier-form">
+        <div class="form-row"><label>Name</label><input id="supplier-name" required /></div>
+        <div class="form-row"><label>Contact</label><input id="supplier-contact" required /></div>
+        <div class="form-row"><label>Email</label><input id="supplier-email" type="email" required /></div>
+        <div class="form-row"><label>Phone</label><input id="supplier-phone" required /></div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-supplier">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

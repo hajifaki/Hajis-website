@@ -1,0 +1,45 @@
+-- Gigomba Inventory Management database init script
+CREATE DATABASE IF NOT EXISTS gigomba_inventory CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE gigomba_inventory;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('admin','user') NOT NULL DEFAULT 'user',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  sku VARCHAR(150) NOT NULL UNIQUE,
+  category VARCHAR(150) NOT NULL,
+  stock DECIMAL(12,2) NOT NULL DEFAULT 0,
+  reorder_level DECIMAL(12,2) NOT NULL DEFAULT 5,
+  price_usd DECIMAL(12,2) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NULL
+) ENGINE=InnoDB;
+
+-- sample admin user (password: Admin123)
+INSERT IGNORE INTO users (username, password_hash, role) VALUES
+('admin', '$2y$10$uTn0i4qzLmo2KxzpJkW/6eX.SInY4PTer9ePp0QdwF7k0SYp2hUh6', 'admin');
+
+CREATE TABLE IF NOT EXISTS suppliers (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL UNIQUE,
+  contact VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  phone VARCHAR(50) NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS activity_log (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  action VARCHAR(255) NOT NULL,
+  details TEXT,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
